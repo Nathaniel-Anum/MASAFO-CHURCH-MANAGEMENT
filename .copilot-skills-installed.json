@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "writing-skills",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:37.219Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/writing-skills/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/writing-skills/SKILL.md"
+      ]
+    },
+    {
+      "name": "brainstorming",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:37.579Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/brainstorming/SKILL.md"
+      ]
+    },
+    {
+      "name": "dispatching-parallel-agents",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:38.189Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/dispatching-parallel-agents/SKILL.md"
+      ]
+    },
+    {
+      "name": "executing-plans",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:38.501Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/executing-plans/SKILL.md"
+      ]
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:38.744Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/finishing-a-development-branch/SKILL.md"
+      ]
+    },
+    {
+      "name": "receiving-code-review",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:38.984Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/receiving-code-review/SKILL.md"
+      ]
+    },
+    {
+      "name": "requesting-code-review",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:39.243Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/requesting-code-review/SKILL.md"
+      ]
+    },
+    {
+      "name": "subagent-driven-development",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:39.291Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/subagent-driven-development/SKILL.md"
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:39.588Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/systematic-debugging/SKILL.md"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:39.857Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/test-driven-development/SKILL.md"
+      ]
+    },
+    {
+      "name": "using-git-worktrees",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:40.129Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/using-git-worktrees/SKILL.md"
+      ]
+    },
+    {
+      "name": "using-superpowers",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:40.371Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/using-superpowers/SKILL.md"
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:40.749Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/verification-before-completion/SKILL.md"
+      ]
+    },
+    {
+      "name": "writing-plans",
+      "repo": "https://github.com/obra/Superpowers",
+      "installedAt": "2026-06-17T17:08:41.003Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/writing-plans/SKILL.md"
+      ]
+    },
+    {
+      "name": "skills",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "installedAt": "2026-06-17T17:09:34.936Z",
+      "files": [
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/banner-design/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/brand/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/design-system/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/design/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/slides/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/ui-styling/SKILL.md",
+        "/Users/macbookairm1/Documents/Projects/Church Management /.github/skills/ui-ux-pro-max/SKILL.md"
+      ]
+    }
+  ]
+}

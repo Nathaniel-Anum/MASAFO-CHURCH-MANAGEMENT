@@ -1,0 +1,399 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MembershipStatus {
+  ACTIVE
+  INACTIVE
+  TRANSFERRED
+  DECEASED
+  SUSPENDED
+}
+
+enum FollowUpStatus {
+  NEW
+  PENDING
+  CONTACTED
+  RETURNED
+  CONVERTED
+  CLOSED
+}
+
+enum AttendanceSessionType {
+  SERVICE
+  GROUP
+  EVENT
+}
+
+enum ContributionCategory {
+  OFFERING
+  THANKSGIVING
+  TITHE
+  PLEDGE
+  WELFARE
+  DONATION
+  DUE
+  OTHER
+}
+
+enum PaymentMethod {
+  CASH
+  CARD
+  BANK_TRANSFER
+  MOBILE_MONEY
+  CHECK
+  OTHER
+}
+
+enum ExpenseStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  PAID
+}
+
+enum ContentStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum MessageStatus {
+  DRAFT
+  QUEUED
+  SENT
+  FAILED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  isActive     Boolean    @default(true)
+  roleId       String
+  role         Role       @relation(fields: [roleId], references: [id])
+  auditLogs    AuditLog[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([roleId])
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  description String?
+  users       User[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique
+  description String?
+  roles       RolePermission[]
+  createdAt   DateTime         @default(now())
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model Member {
+  id               String             @id @default(cuid())
+  membershipNumber String?            @unique
+  firstName        String
+  lastName         String
+  otherNames       String?
+  gender           String?
+  dateOfBirth      DateTime?
+  phone            String?
+  email            String?
+  nationality      String?
+  tribe            String?
+  hometown         String?
+  address          String?
+  maritalStatus    String?
+  ministry         String?
+  occupation       String?
+  placeOfWork      String?
+  educationalLevel String?
+  membershipStatus MembershipStatus   @default(ACTIVE)
+  baptismStatus    String?
+  joinDate         DateTime?
+  emergencyContact String?
+  notes            String?
+  profilePhotoUrl  String?
+  visitorId        String?            @unique
+  visitor          Visitor?           @relation(fields: [visitorId], references: [id])
+  phoneNumbers     MemberPhone[]
+  relativesFrom    MemberRelative[]   @relation("MemberRelationOwner")
+  relativesTo      MemberRelative[]   @relation("MemberRelationTarget")
+  groupMemberships GroupMember[]
+  attendance       AttendanceRecord[]
+  contributions    Contribution[]
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@index([membershipStatus])
+  @@index([lastName, firstName])
+  @@index([dateOfBirth])
+}
+
+model MemberPhone {
+  id       String @id @default(cuid())
+  memberId String
+  number   String
+  label    String?
+  member   Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, number])
+  @@index([memberId])
+}
+
+model MemberRelative {
+  id               String @id @default(cuid())
+  memberId         String
+  relativeMemberId String
+  relationship     String
+  member           Member @relation("MemberRelationOwner", fields: [memberId], references: [id], onDelete: Cascade)
+  relativeMember   Member @relation("MemberRelationTarget", fields: [relativeMemberId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+
+  @@unique([memberId, relativeMemberId])
+  @@index([relativeMemberId])
+}
+
+model Visitor {
+  id              String         @id @default(cuid())
+  firstName       String
+  lastName        String
+  visitName       String?
+  nationality     String?
+  residence       String?
+  phone           String?
+  email           String?
+  address         String?
+  postalAddress   String?
+  program         String?
+  church          String?
+  visitDate       DateTime       @default(now())
+  invitedBy       String?
+  followUpStatus  FollowUpStatus @default(NEW)
+  followUpOwner   String?
+  notes           String?
+  convertedMember Member?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([followUpStatus])
+  @@index([visitDate])
+}
+
+model MemberGroup {
+  id              String              @id @default(cuid())
+  name            String              @unique
+  type            String              @default("GROUP")
+  description     String?
+  leaderName      String?
+  meetingSchedule String?
+  members         GroupMember[]
+  attendance      AttendanceSession[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+}
+
+model GroupMember {
+  id       String      @id @default(cuid())
+  groupId  String
+  memberId String
+  role     String?
+  joinedAt DateTime    @default(now())
+  group    MemberGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  member   Member      @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, memberId])
+  @@index([memberId])
+}
+
+model AttendanceSession {
+  id          String                @id @default(cuid())
+  title       String
+  description String?
+  type        AttendanceSessionType @default(SERVICE)
+  sessionDate DateTime
+  groupId     String?
+  group       MemberGroup?          @relation(fields: [groupId], references: [id])
+  totalCount  Int?
+  comments    String?
+  records     AttendanceRecord[]
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  @@index([type])
+  @@index([sessionDate])
+  @@index([groupId])
+}
+
+model AttendanceRecord {
+  id        String            @id @default(cuid())
+  sessionId String
+  memberId  String?
+  visitorId String?
+  present   Boolean           @default(true)
+  notes     String?
+  session   AttendanceSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  member    Member?           @relation(fields: [memberId], references: [id])
+  createdAt DateTime          @default(now())
+
+  @@index([sessionId])
+  @@index([memberId])
+}
+
+model Contribution {
+  id               String               @id @default(cuid())
+  receiptNumber    String?              @unique
+  memberId         String?
+  contributor      String?
+  phone            String?
+  title            String?
+  description      String?
+  amount           Decimal              @db.Decimal(12, 2)
+  paidAmount       Decimal?             @db.Decimal(12, 2)
+  dueDate          DateTime?
+  pledgeStatus     String?
+  category         ContributionCategory
+  paymentMethod    PaymentMethod        @default(CASH)
+  contributionDate DateTime             @default(now())
+  notes            String?
+  recordedBy       String?
+  isReversal       Boolean              @default(false)
+  reversedEntryId  String?
+  member           Member?              @relation(fields: [memberId], references: [id])
+  createdAt        DateTime             @default(now())
+  updatedAt        DateTime             @updatedAt
+
+  @@index([memberId])
+  @@index([category])
+  @@index([contributionDate])
+}
+
+model Expense {
+  id            String        @id @default(cuid())
+  title         String
+  category      String
+  amount        Decimal       @db.Decimal(12, 2)
+  vendor        String?
+  paymentMethod PaymentMethod @default(CASH)
+  expenseDate   DateTime      @default(now())
+  description   String?
+  receiptUrl    String?
+  status        ExpenseStatus @default(PENDING)
+  recordedBy    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([category])
+  @@index([status])
+  @@index([expenseDate])
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  startsAt    DateTime
+  endsAt      DateTime?
+  location    String?
+  organizer   String?
+  visibility  String    @default("church")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([startsAt])
+}
+
+model Announcement {
+  id        String        @id @default(cuid())
+  title     String
+  body      String
+  audience  String        @default("all")
+  publishAt DateTime?
+  expiresAt DateTime?
+  status    ContentStatus @default(DRAFT)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+  @@index([publishAt])
+}
+
+model Devotion {
+  id                 String        @id @default(cuid())
+  title              String
+  scriptureReference String?
+  body               String
+  author             String?
+  publishAt          DateTime?
+  status             ContentStatus @default(DRAFT)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([status])
+  @@index([publishAt])
+}
+
+model Message {
+  id             String        @id @default(cuid())
+  channel        String        @default("sms")
+  subject        String?
+  body           String
+  recipientGroup String?
+  recipientCount Int           @default(0)
+  status         MessageStatus @default(DRAFT)
+  providerRef    String?
+  sentAt         DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([channel])
+  @@index([status])
+}
+
+model SmsCreditTransaction {
+  id          String   @id @default(cuid())
+  amount      Int
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id])
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

@@ -1,0 +1,22 @@
+{
+  "name": "church-management-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Church management system with separate React frontend and Node/Express backend.",
+  "scripts": {
+    "dev": "yarn --cwd frontend dev",
+    "dev:frontend": "yarn --cwd frontend dev",
+    "dev:backend": "yarn --cwd backend dev",
+    "test:frontend": "yarn --cwd frontend test",
+    "test:backend": "yarn --cwd backend test",
+    "db:generate": "yarn --cwd backend prisma:generate",
+    "db:migrate": "yarn --cwd backend prisma:migrate",
+    "db:studio": "yarn --cwd backend prisma:studio",
+    "db:seed": "yarn --cwd backend db:seed"
+  },
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

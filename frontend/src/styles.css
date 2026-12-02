@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.10), transparent 32rem),
+    radial-gradient(circle at top right, rgba(15, 118, 110, 0.09), transparent 30rem),
+    linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,250,252,0.98) 42rem),
+    #f8fafc;
+  color: #111827;
+  font-family: 'Quicksand', sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+body * {
+  font-family: 'Quicksand', sans-serif !important;
+}
+
+.executive-headline,
+.executive-headline * {
+  font-family: 'Inter', 'Quicksand', sans-serif !important;
+}
+
+/* Keeps mobile browsers from zooming into Ant Design form fields on focus. */
+input,
+select,
+textarea {
+  font-size: 16px !important;
+}
+
+@layer components {
+  .premium-page {
+    @apply min-h-screen bg-brand-canvas text-brand-ink;
+  }
+
+  .premium-card {
+    @apply rounded-[22px] border border-slate-200/75 bg-white shadow-premium transition-all duration-300;
+  }
+
+  .premium-card:hover {
+    @apply -translate-y-0.5 shadow-lift;
+  }
+
+  .premium-section {
+    @apply rounded-[24px] border border-white/70 bg-white/85 shadow-premium backdrop-blur-xl;
+  }
+
+  .premium-kicker {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-gold;
+  }
+
+  .premium-title {
+    @apply text-2xl font-black tracking-[-0.02em] text-brand-ink sm:text-3xl;
+  }
+
+  .premium-subtitle {
+    @apply text-sm leading-6 text-brand-muted;
+  }
+
+  .premium-button {
+    @apply rounded-[14px] border-0 bg-gradient-to-r from-brand-navy to-brand-emerald px-5 font-bold text-white shadow-[0_14px_30px_rgba(30,58,138,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_36px_rgba(30,58,138,0.28)];
+  }
+
+  .premium-soft-button {
+    @apply rounded-[14px] border border-slate-200 bg-white font-bold text-brand-ink shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-navy/30 hover:text-brand-navy hover:shadow-md;
+  }
+
+  .premium-stat {
+    @apply rounded-[20px] border border-slate-200/80 bg-white p-5 shadow-premium transition-all duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+}
+
+.ant-btn,
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-select-selector,
+.ant-modal-content,
+.ant-table-wrapper,
+.ant-pagination-item {
+  font-family: 'Quicksand', sans-serif !important;
+}
+
+.ant-btn-primary,
+.ant-modal .ant-btn-primary {
+  border: 0 !important;
+  background: linear-gradient(135deg, #1E3A8A, #0f766e) !important;
+  box-shadow: 0 14px 28px rgba(36, 52, 71, 0.22) !important;
+}
+
+.ant-btn {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease !important;
+}
+
+.ant-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-picker,
+.ant-select-selector {
+  border-color: #e5e7eb !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-input-number:hover,
+.ant-picker:hover,
+.ant-select-selector:hover {
+  border-color: rgba(36, 52, 71, 0.38) !important;
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused,
+.ant-input-number-focused,
+.ant-picker-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: #1E3A8A !important;
+  box-shadow: 0 0 0 4px rgba(36, 52, 71, 0.10) !important;
+}
+
+.ant-form-item-label > label {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.ant-form-item-explain-error {
+  font-weight: 600;
+}
+
+.ant-table-wrapper {
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+}
+
+.ant-table {
+  background: #ffffff !important;
+}
+
+.ant-table-thead > tr > th {
+  position: sticky !important;
+  top: 0;
+  z-index: 1;
+  border-bottom: 1px solid #e5e7eb !important;
+  background: #f8fafc !important;
+  color: #111827 !important;
+  font-size: 12px;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ant-table-tbody > tr:nth-child(even) > td {
+  background: rgba(248, 250, 252, 0.58);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(36, 52, 71, 0.045) !important;
+}
+
+.ant-table-cell {
+  color: #111827;
+}
+
+.ant-pagination-item-active {
+  border-color: #1E3A8A !important;
+  box-shadow: 0 8px 18px rgba(36, 52, 71, 0.16);
+}
+
+.ant-empty-description {
+  color: #6b7280 !important;
+  font-weight: 600;
+}
+
+.ant-modal-content {
+  overflow: hidden;
+  border-radius: 24px !important;
+  box-shadow: 0 30px 90px rgba(15, 23, 42, 0.22) !important;
+}
+
+.ant-modal-header,
+.ant-modal-footer {
+  background: #ffffff !important;
+}
+
+.ant-tag {
+  border-radius: 999px !important;
+  font-family: 'Quicksand', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+}
